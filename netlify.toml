@@ -1,0 +1,7 @@
+# Optional: Veröffentlichung über Netlify (kostenloser Tarif) – siehe docs/VEROEFFENTLICHUNG.md
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

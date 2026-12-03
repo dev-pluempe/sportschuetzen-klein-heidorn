@@ -1,0 +1,25 @@
+{
+  "name": "sportschuetzen-klein-heidorn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website der Sportschützen Klein Heidorn e. V. – statische Website, ohne Datenbank und ohne laufende Kosten.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node src/serve.ts",
+    "build": "node src/build.ts",
+    "vorschau": "node src/serve.ts --no-watch",
+    "pruefen": "node src/build.ts && node scripts/pruefen.ts",
+    "bilder": "node scripts/bilder-optimieren.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
