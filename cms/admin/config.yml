@@ -1,0 +1,252 @@
+# Redaktionssystem (Decap CMS) – Konfiguration
+# Wird nur veröffentlicht, wenn in content/einstellungen.json "cms": { "aktiv": true } gesetzt ist.
+# Repository, Branch und Website-Adresse setzt der Build automatisch aus content/einstellungen.json ein.
+backend:
+  name: github
+  repo: __GITHUB_REPO__
+  branch: __BRANCH__
+  commit_messages:
+    create: 'Neu: {{collection}} „{{slug}}“'
+    update: 'Geändert: {{collection}} „{{slug}}“'
+    delete: 'Gelöscht: {{collection}} „{{slug}}“'
+    uploadMedia: 'Bild hochgeladen: {{path}}'
+    deleteMedia: 'Bild gelöscht: {{path}}'
+
+locale: de
+site_url: __SITE_URL__
+display_url: __SITE_URL__
+media_folder: public/bilder/uploads
+public_folder: /bilder/uploads
+
+collections:
+  - name: termine
+    label: Termine
+    label_singular: Termin
+    folder: content/termine
+    create: true
+    slug: '{{fields.datum}}-{{slug}}'
+    summary: '{{datum}} – {{titel}}'
+    sortable_fields: [datum, titel]
+    fields:
+      - { name: titel, label: Titel, widget: string }
+      - { name: datum, label: Datum, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, picker_utc: true }
+      - { name: uhrzeit, label: 'Beginn (z. B. 19:30, leer = ganztägig)', widget: string, required: false, pattern: ['^$|^\d{1,2}:\d{2}$', 'Bitte im Format SS:MM angeben'] }
+      - { name: ende_datum, label: 'Enddatum (nur bei mehrtägigen Terminen)', widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, picker_utc: true, required: false }
+      - { name: ende_uhrzeit, label: 'Ende (z. B. 22:00)', widget: string, required: false, pattern: ['^$|^\d{1,2}:\d{2}$', 'Bitte im Format SS:MM angeben'] }
+      - { name: ort, label: Ort, widget: string, required: false }
+      - { name: kategorie, label: Kategorie, widget: select, options: [Vereinsleben, Schießsport, Verein, Jugend, Sonstiges], default: Vereinsleben }
+      - { name: beispiel, label: 'Beispieleintrag (nur für Platzhalter)', widget: boolean, default: false, required: false }
+      - { name: body, label: Beschreibung, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
+
+  - name: neuigkeiten
+    label: Neuigkeiten
+    label_singular: Nachricht
+    folder: content/neuigkeiten
+    create: true
+    slug: '{{fields.datum}}-{{slug}}'
+    summary: '{{datum}} – {{titel}}'
+    fields:
+      - { name: titel, label: Überschrift, widget: string }
+      - { name: datum, label: Datum, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false, picker_utc: true }
+      - { name: teaser, label: 'Kurztext (für Startseite und Übersicht)', widget: text }
+      - { name: bild, label: 'Bild (optional)', widget: image, required: false }
+      - { name: bild_alt, label: 'Bildbeschreibung (was ist zu sehen?)', widget: string, required: false }
+      - { name: beispiel, label: 'Beispieleintrag (nur für Platzhalter)', widget: boolean, default: false, required: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: texte
+    label: Seitentexte
+    label_singular: Seitentext
+    folder: content/texte
+    create: false
+    delete: false
+    identifier_field: titel
+    summary: '{{titel}} ({{slug}})'
+    fields:
+      - { name: titel, label: Überschrift, widget: string }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: daten
+    label: Vereinsdaten
+    files:
+      - name: verein
+        label: Verein, Kontakt, Vorstand & Rechtliches
+        file: content/verein.json
+        fields:
+          - { name: name, label: Vereinsname, widget: string }
+          - { name: kurzname, label: Kurzname, widget: string }
+          - { name: jahr, label: 'Jahreszahl im Wappen', widget: string }
+          - { name: ortsteil, label: Ortsteil, widget: string }
+          - { name: stadt, label: Stadt, widget: string }
+          - { name: region, label: Region, widget: string }
+          - { name: bundesland, label: Bundesland, widget: string }
+          - { name: leitspruch, label: Leitspruch, widget: string }
+          - name: adresse
+            label: Anschrift
+            widget: object
+            fields:
+              - { name: strasse, label: 'Straße und Hausnummer', widget: string }
+              - { name: plz, label: PLZ, widget: string }
+              - { name: ort, label: Ort, widget: string }
+              - { name: zusatz, label: 'Zusatz (optional)', widget: string, required: false }
+          - name: kontakt
+            label: Kontakt
+            widget: object
+            fields:
+              - { name: telefon, label: Telefon, widget: string }
+              - { name: email, label: E-Mail, widget: string }
+              - { name: erreichbarkeit, label: Erreichbarkeit, widget: string, required: false }
+          - name: vorstand
+            label: Vorstand
+            label_singular: Vorstandsmitglied
+            widget: list
+            summary: '{{fields.funktion}}: {{fields.name}}'
+            fields: &person
+              - { name: funktion, label: Funktion, widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: telefon, label: Telefon, widget: string, required: false }
+              - { name: email, label: E-Mail, widget: string, required: false }
+              - { name: foto, label: 'Foto (nur mit Einverständnis)', widget: image, required: false }
+              - { name: hinweis, label: Hinweis, widget: string, required: false }
+          - name: ansprechpartner
+            label: Weitere Ansprechpartner
+            label_singular: Ansprechpartner
+            widget: list
+            summary: '{{fields.funktion}}: {{fields.name}}'
+            fields: *person
+          - name: rechtliches
+            label: 'Angaben für Impressum & Datenschutz'
+            widget: object
+            fields:
+              - { name: registergericht, label: Registergericht, widget: string }
+              - { name: registernummer, label: Vereinsregisternummer, widget: string }
+              - { name: vertretung, label: 'Vertretungsberechtigter Vorstand', widget: text }
+              - { name: verantwortlichInhalt, label: 'Verantwortlich für den Inhalt (§ 18 Abs. 2 MStV)', widget: text }
+              - { name: hoster, label: 'Webhosting-Anbieter (Name, Anschrift)', widget: text }
+              - { name: logSpeicherdauer, label: 'Speicherdauer der Server-Logdateien (z. B. 7 Tagen)', widget: string }
+              - { name: auftragsverarbeitung, label: 'Hinweis Auftragsverarbeitung (leer lassen, wenn Vertrag besteht)', widget: text, required: false }
+              - { name: datenschutzbeauftragter, label: 'Datenschutzbeauftragte/r (leer, wenn keine/r benannt)', widget: text, required: false }
+              - { name: fotoRechtsgrundlage, label: 'Rechtsgrundlage für Fotoveröffentlichungen', widget: text }
+              - { name: bildnachweise, label: 'Bildnachweise', widget: text, required: false }
+              - { name: datenschutzStand, label: 'Stand der Datenschutzerklärung (Monat Jahr)', widget: string }
+          - name: socialMedia
+            label: Social Media
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Plattform, widget: string }
+              - { name: url, label: Link, widget: string }
+              - { name: aktiv, label: 'Anzeigen', widget: boolean, default: false }
+
+      - name: schiesssport
+        label: Disziplinen & Trainingszeiten
+        file: content/schiesssport.json
+        fields:
+          - name: disziplinen
+            label: Disziplinen
+            label_singular: Disziplin
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: beschreibung, label: Beschreibung, widget: text }
+              - { name: hinweis, label: 'Für wen geeignet?', widget: string, required: false }
+              - { name: bild, label: Bild, widget: image, required: false }
+          - name: trainingszeiten
+            label: Trainingszeiten
+            label_singular: Trainingszeit
+            widget: list
+            summary: '{{fields.tag}} {{fields.uhrzeit}} – {{fields.angebot}}'
+            fields:
+              - { name: tag, label: Wochentag, widget: string }
+              - { name: uhrzeit, label: 'Uhrzeit (von – bis)', widget: string }
+              - { name: angebot, label: 'Angebot / Gruppe', widget: string }
+              - { name: ort, label: Ort, widget: string, required: false }
+              - { name: hinweis, label: Hinweis, widget: string, required: false }
+          - { name: trainingshinweis, label: 'Allgemeiner Hinweis zu den Trainingszeiten', widget: text, required: false }
+
+      - name: vereinsleben
+        label: Vereinsleben (Bereiche)
+        file: content/vereinsleben.json
+        fields:
+          - name: bereiche
+            label: Bereiche
+            label_singular: Bereich
+            widget: list
+            summary: '{{fields.titel}}'
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: bild, label: Bild, widget: image }
+              - { name: bildAlt, label: Bildbeschreibung, widget: string, required: false }
+
+      - name: chronik
+        label: Chronik
+        file: content/chronik.json
+        fields:
+          - name: eintraege
+            label: Einträge
+            label_singular: Eintrag
+            widget: list
+            summary: '{{fields.jahr}} – {{fields.titel}}'
+            fields:
+              - { name: jahr, label: Jahr, widget: string }
+              - { name: titel, label: Titel, widget: string }
+              - { name: text, label: Text, widget: text }
+
+      - name: galerie
+        label: Bildergalerie
+        file: content/galerie.json
+        fields:
+          - name: kategorien
+            label: Kategorien
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: id, label: 'Kennung (klein, ohne Leerzeichen)', widget: string }
+              - { name: name, label: Anzeigename, widget: string }
+          - name: bilder
+            label: Bilder
+            label_singular: Bild
+            widget: list
+            summary: '{{fields.titel}} ({{fields.kategorie}})'
+            fields:
+              - { name: datei, label: Bild, widget: image }
+              - { name: titel, label: Bildtitel, widget: string }
+              - { name: kategorie, label: 'Kategorie (Kennung, z. B. vereinsleben)', widget: select, options: [vereinsleben, veranstaltungen, schiesssport, mannschaften, historisch] }
+              - { name: alt, label: 'Bildbeschreibung (was ist zu sehen?)', widget: string }
+              - { name: jahr, label: 'Jahr (optional)', widget: string, required: false }
+
+      - name: downloads
+        label: Downloads
+        file: content/downloads.json
+        fields:
+          - name: dokumente
+            label: Dokumente
+            label_singular: Dokument
+            widget: list
+            summary: '{{fields.titel}}'
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: beschreibung, label: Beschreibung, widget: string, required: false }
+              - { name: datei, label: 'Datei (PDF)', widget: file, media_folder: /public/downloads, public_folder: /downloads }
+              - { name: kategorie, label: Kategorie, widget: string }
+
+      - name: seitenbilder
+        label: Bilder auf den Seiten
+        file: content/seitenbilder.json
+        fields:
+          - name: startseite_vereinsleben
+            label: 'Startseite: drei Bilder „Vereinsleben“'
+            widget: list
+            max: 3
+            fields: [{ name: datei, label: Bild, widget: image }, { name: alt, label: Bildbeschreibung, widget: string, required: false }]
+          - name: verein_wer_wir_sind
+            label: 'Unser Verein: Bild „Wer wir sind“'
+            widget: object
+            fields: &bild
+              - { name: datei, label: Bild, widget: image }
+              - { name: alt, label: Bildbeschreibung, widget: string, required: false }
+              - { name: bildunterschrift, label: Bildunterschrift, widget: string, required: false }
+          - { name: schiesssport_angebote, label: 'Schießsport: Titelbild', widget: object, fields: *bild }
+          - { name: mitglied_werden, label: 'Mitglied werden: Bild', widget: object, fields: *bild }

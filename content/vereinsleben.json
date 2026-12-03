@@ -1,0 +1,10 @@
+{
+  "bereiche": [
+    { "titel": "Vereinsveranstaltungen", "text": "[[Kurzbeschreibung: Welche Veranstaltungen richtet der Verein aus?]]", "bild": "/bilder/platzhalter/veranstaltungen-1.svg", "bildAlt": "" },
+    { "titel": "Schützenfeste", "text": "[[Kurzbeschreibung: Schützenfeste, an denen der Verein teilnimmt oder die er ausrichtet – oder Bereich entfernen]]", "bild": "/bilder/platzhalter/vereinsleben-1.svg", "bildAlt": "" },
+    { "titel": "Wettbewerbe", "text": "[[Kurzbeschreibung: Vereinsmeisterschaften, Rundenwettkämpfe o. Ä.]]", "bild": "/bilder/platzhalter/schiesssport-2.svg", "bildAlt": "" },
+    { "titel": "Vereinsfeiern", "text": "[[Kurzbeschreibung: Feiern im Vereinsjahr]]", "bild": "/bilder/platzhalter/vereinsleben-2.svg", "bildAlt": "" },
+    { "titel": "Ausflüge", "text": "[[Kurzbeschreibung: Gemeinsame Ausflüge – oder Bereich entfernen]]", "bild": "/bilder/platzhalter/veranstaltungen-2.svg", "bildAlt": "" },
+    { "titel": "Gemeinsame Aktivitäten", "text": "[[Kurzbeschreibung: Arbeitseinsätze, Vereinsabende, Engagement im Ort]]", "bild": "/bilder/platzhalter/vereinsleben-3.svg", "bildAlt": "" }
+  ]
+}

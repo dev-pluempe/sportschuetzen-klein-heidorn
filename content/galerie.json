@@ -1,0 +1,23 @@
+{
+  "kategorien": [
+    { "id": "vereinsleben", "name": "Vereinsleben" },
+    { "id": "veranstaltungen", "name": "Veranstaltungen" },
+    { "id": "schiesssport", "name": "Schießsport" },
+    { "id": "mannschaften", "name": "Mannschaften" },
+    { "id": "historisch", "name": "Historische Aufnahmen" }
+  ],
+  "bilder": [
+    { "datei": "/bilder/platzhalter/vereinsleben-1.svg", "titel": "[[Bildtitel]]", "kategorie": "vereinsleben", "alt": "Platzhalter für ein Foto aus dem Vereinsleben" },
+    { "datei": "/bilder/platzhalter/schiesssport-1.svg", "titel": "[[Bildtitel]]", "kategorie": "schiesssport", "alt": "Platzhalter für ein Schießsport-Foto" },
+    { "datei": "/bilder/platzhalter/veranstaltungen-1.svg", "titel": "[[Bildtitel]]", "kategorie": "veranstaltungen", "alt": "Platzhalter für ein Veranstaltungsfoto" },
+    { "datei": "/bilder/platzhalter/mannschaften-1.svg", "titel": "[[Bildtitel]]", "kategorie": "mannschaften", "alt": "Platzhalter für ein Mannschaftsfoto" },
+    { "datei": "/bilder/platzhalter/historisch-1.svg", "titel": "[[Bildtitel]]", "kategorie": "historisch", "alt": "Platzhalter für eine historische Aufnahme", "jahr": "[[Jahr]]" },
+    { "datei": "/bilder/platzhalter/vereinsleben-2.svg", "titel": "[[Bildtitel]]", "kategorie": "vereinsleben", "alt": "Platzhalter für ein Foto aus dem Vereinsleben" },
+    { "datei": "/bilder/platzhalter/schiesssport-2.svg", "titel": "[[Bildtitel]]", "kategorie": "schiesssport", "alt": "Platzhalter für ein Schießsport-Foto" },
+    { "datei": "/bilder/platzhalter/veranstaltungen-2.svg", "titel": "[[Bildtitel]]", "kategorie": "veranstaltungen", "alt": "Platzhalter für ein Veranstaltungsfoto" },
+    { "datei": "/bilder/platzhalter/mannschaften-2.svg", "titel": "[[Bildtitel]]", "kategorie": "mannschaften", "alt": "Platzhalter für ein Mannschaftsfoto" },
+    { "datei": "/bilder/platzhalter/historisch-2.svg", "titel": "[[Bildtitel]]", "kategorie": "historisch", "alt": "Platzhalter für eine historische Aufnahme", "jahr": "[[Jahr]]" },
+    { "datei": "/bilder/platzhalter/vereinsleben-3.svg", "titel": "[[Bildtitel]]", "kategorie": "vereinsleben", "alt": "Platzhalter für ein Foto aus dem Vereinsleben" },
+    { "datei": "/bilder/platzhalter/schiesssport-3.svg", "titel": "[[Bildtitel]]", "kategorie": "schiesssport", "alt": "Platzhalter für ein Schießsport-Foto" }
+  ]
+}

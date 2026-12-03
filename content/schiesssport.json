@@ -1,0 +1,12 @@
+{
+  "disziplinen": [
+    { "name": "[[Name der Disziplin]]", "beschreibung": "[[Kurze Beschreibung der Disziplin: Sportgerät, Entfernung, Anschlag]]", "hinweis": "[[Für wen geeignet? z. B. Altersgruppe]]", "bild": "/bilder/platzhalter/schiesssport-1.svg" },
+    { "name": "[[Name der Disziplin]]", "beschreibung": "[[Kurze Beschreibung der Disziplin]]", "hinweis": "[[Für wen geeignet?]]", "bild": "/bilder/platzhalter/schiesssport-2.svg" },
+    { "name": "[[Name der Disziplin]]", "beschreibung": "[[Kurze Beschreibung der Disziplin]]", "hinweis": "[[Für wen geeignet?]]", "bild": "/bilder/platzhalter/schiesssport-3.svg" }
+  ],
+  "trainingszeiten": [
+    { "tag": "[[Wochentag]]", "uhrzeit": "[[von – bis]]", "angebot": "[[Trainingsangebot / Gruppe]]", "ort": "[[Schießstand]]", "hinweis": "" },
+    { "tag": "[[Wochentag]]", "uhrzeit": "[[von – bis]]", "angebot": "[[Trainingsangebot / Gruppe]]", "ort": "[[Schießstand]]", "hinweis": "" }
+  ],
+  "trainingshinweis": "[[Hinweis zu den Trainingszeiten, z. B. Abweichungen in den Ferien oder an Feiertagen]]"
+}

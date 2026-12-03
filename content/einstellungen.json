@@ -1,0 +1,20 @@
+{
+  "websiteUrl": "[[https://www.ihre-vereinsdomain.de]]",
+  "kontaktformular": {
+    "aktiv": false,
+    "empfaengerEmail": "",
+    "absenderEmail": "",
+    "betreffPraefix": "[Website]"
+  },
+  "karte": {
+    "breitengrad": null,
+    "laengengrad": null,
+    "zoom": 16,
+    "beschriftung": "Schießstand der Sportschützen Klein Heidorn e. V."
+  },
+  "cms": {
+    "aktiv": false,
+    "githubRepo": "",
+    "branch": "main"
+  }
+}

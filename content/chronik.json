@@ -1,0 +1,8 @@
+{
+  "eintraege": [
+    { "jahr": "1962", "titel": "Die Jahreszahl auf unserem Wappen", "text": "[[Was geschah 1962? Bitte anhand der Vereinsunterlagen ergänzen.]]" },
+    { "jahr": "[[Jahr]]", "titel": "[[Ereignis]]", "text": "[[Beschreibung des Ereignisses]]" },
+    { "jahr": "[[Jahr]]", "titel": "[[Ereignis]]", "text": "[[Beschreibung des Ereignisses]]" },
+    { "jahr": "Heute", "titel": "Ein lebendiger Verein", "text": "[[Kurzer Satz zur Gegenwart, z. B. Mitgliederzahl oder aktuelle Schwerpunkte]]" }
+  ]
+}

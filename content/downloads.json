@@ -1,0 +1,9 @@
+{
+  "dokumente": [
+    { "titel": "Mitgliedsantrag", "beschreibung": "Antrag auf Aufnahme in den Verein zum Ausdrucken.", "datei": "/downloads/mitgliedsantrag.pdf", "kategorie": "Mitgliedschaft" },
+    { "titel": "Vereinssatzung", "beschreibung": "Die aktuelle Satzung der Sportschützen Klein Heidorn e. V.", "datei": "/downloads/satzung.pdf", "kategorie": "Verein" },
+    { "titel": "Beitragsordnung", "beschreibung": "Aktuelle Beiträge und Zahlungsmodalitäten.", "datei": "/downloads/beitragsordnung.pdf", "kategorie": "Mitgliedschaft" },
+    { "titel": "SEPA-Lastschriftmandat", "beschreibung": "Formular für den Beitragseinzug.", "datei": "/downloads/sepa-mandat.pdf", "kategorie": "Mitgliedschaft" },
+    { "titel": "Datenschutzhinweise für Mitglieder", "beschreibung": "Informationen zur Verarbeitung von Mitgliederdaten nach Art. 13 DSGVO.", "datei": "/downloads/datenschutz-mitglieder.pdf", "kategorie": "Mitgliedschaft" }
+  ]
+}

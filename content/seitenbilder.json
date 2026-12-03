@@ -1,0 +1,10 @@
+{
+  "startseite_vereinsleben": [
+    { "datei": "/bilder/platzhalter/vereinsleben-1.svg", "alt": "" },
+    { "datei": "/bilder/platzhalter/veranstaltungen-1.svg", "alt": "" },
+    { "datei": "/bilder/platzhalter/schiesssport-1.svg", "alt": "" }
+  ],
+  "verein_wer_wir_sind": { "datei": "/bilder/platzhalter/allgemein-2.svg", "alt": "Platzhalter für ein Foto des Vereins", "bildunterschrift": "[[Bildunterschrift, z. B. Vereinsheim oder Gruppenfoto]]" },
+  "schiesssport_angebote": { "datei": "/bilder/platzhalter/breit-schiesssport.svg", "alt": "Platzhalter für ein Foto vom Schießstand", "bildunterschrift": "[[Bildunterschrift, z. B. Blick auf den Schießstand]]" },
+  "mitglied_werden": { "datei": "/bilder/platzhalter/vereinsleben-2.svg", "alt": "Platzhalter für ein einladendes Vereinsfoto", "bildunterschrift": "" }
+}

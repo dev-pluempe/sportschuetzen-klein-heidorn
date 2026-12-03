@@ -1,0 +1,102 @@
+{
+  "name": "Sportschützen Klein Heidorn e. V.",
+  "kurzname": "Sportschützen Klein Heidorn",
+  "jahr": "1962",
+  "ortsteil": "Klein Heidorn",
+  "stadt": "Wunstorf",
+  "region": "Region Hannover",
+  "bundesland": "Niedersachsen",
+  "leitspruch": "Tradition, Sport und Gemeinschaft",
+  "adresse": {
+    "strasse": "[[Straße und Hausnummer]]",
+    "plz": "[[PLZ]]",
+    "ort": "Wunstorf – Klein Heidorn",
+    "zusatz": ""
+  },
+  "kontakt": {
+    "telefon": "[[Telefonnummer]]",
+    "email": "[[E-Mail-Adresse des Vereins]]",
+    "erreichbarkeit": "[[Erreichbarkeit, z. B. zu den Trainingszeiten]]"
+  },
+  "vorstand": [
+    {
+      "funktion": "[[Funktion, z. B. 1. Vorsitzende/r]]",
+      "name": "[[Vor- und Nachname]]",
+      "telefon": "[[Telefon]]",
+      "email": "[[E-Mail]]",
+      "foto": ""
+    },
+    {
+      "funktion": "[[Funktion, z. B. 2. Vorsitzende/r]]",
+      "name": "[[Vor- und Nachname]]",
+      "telefon": "",
+      "email": "[[E-Mail]]",
+      "foto": ""
+    },
+    {
+      "funktion": "[[Funktion, z. B. Kassenwart/in]]",
+      "name": "[[Vor- und Nachname]]",
+      "telefon": "",
+      "email": "",
+      "foto": ""
+    },
+    {
+      "funktion": "[[Funktion, z. B. Schriftführer/in]]",
+      "name": "[[Vor- und Nachname]]",
+      "telefon": "",
+      "email": "",
+      "foto": ""
+    }
+  ],
+  "ansprechpartner": [
+    {
+      "funktion": "Ansprechpartner/in Mitgliedschaft",
+      "name": "[[Vor- und Nachname]]",
+      "telefon": "[[Telefon]]",
+      "email": "[[E-Mail]]",
+      "foto": "",
+      "hinweis": "Für Fragen zur Mitgliedschaft und zum ersten Kennenlernen."
+    },
+    {
+      "funktion": "Ansprechpartner/in Schießsport & Training",
+      "name": "[[Vor- und Nachname]]",
+      "telefon": "",
+      "email": "[[E-Mail]]",
+      "foto": "",
+      "hinweis": "Für Fragen zu Training, Disziplinen und Wettbewerben."
+    },
+    {
+      "funktion": "Ansprechpartner/in Nachwuchs",
+      "name": "[[Vor- und Nachname]]",
+      "telefon": "",
+      "email": "[[E-Mail]]",
+      "foto": "",
+      "hinweis": "Für Fragen zur Nachwuchsarbeit."
+    }
+  ],
+  "rechtliches": {
+    "registergericht": "[[Amtsgericht, bei dem der Verein eingetragen ist]]",
+    "registernummer": "[[Vereinsregisternummer, z. B. VR 123456]]",
+    "vertretung": "[[Vertretungsberechtigter Vorstand gemäß Satzung, mit Vor- und Nachnamen]]",
+    "verantwortlichInhalt": "[[Vor- und Nachname sowie Anschrift der für den Inhalt verantwortlichen Person]]",
+    "hoster": "[[Name und Anschrift des Webhosting-Anbieters]]",
+    "logSpeicherdauer": "[[Speicherdauer laut Hosting-Anbieter, z. B. 7 Tagen]]",
+    "auftragsverarbeitung": "[[Bitte prüfen, ob mit dem Hosting-Anbieter ein Vertrag zur Auftragsverarbeitung abgeschlossen ist, und diesen Hinweis dann löschen.]]",
+    "datenschutzbeauftragter": "[[Falls der Verein eine Datenschutzbeauftragte bzw. einen Datenschutzbeauftragten benannt hat: Name und Kontaktdaten angeben. Andernfalls dieses Feld leeren.]]",
+    "fotoRechtsgrundlage": "[[Rechtsgrundlage für Fotoveröffentlichungen festlegen, z. B. Einwilligung der abgebildeten Personen nach Art. 6 Abs. 1 lit. a DSGVO bzw. Regelung in der Satzung/Datenschutzordnung.]]",
+    "bildnachweise": "[[Fotografinnen und Fotografen bzw. Bildquellen nennen, sobald echte Fotos eingebunden sind]]",
+    "datenschutzStand": "[[Monat und Jahr der Veröffentlichung]]"
+  },
+  "socialMedia": [
+    {
+      "name": "Facebook",
+      "url": "[[Link zur Facebook-Seite]]",
+      "aktiv": false
+    },
+    {
+      "name": "Instagram",
+      "url": "[[Link zum Instagram-Profil]]",
+      "aktiv": false
+    }
+  ]
+}
