@@ -1,5 +1,9 @@
 {
   "websiteUrl": "https://dev-pluempe.github.io/sportschuetzen-klein-heidorn",
+  "vorschau": {
+    "aktiv": true,
+    "text": "Diese Website befindet sich noch in Vorbereitung. Inhalte sind vorläufig und noch nicht vollständig."
+  },
   "kontaktformular": {
     "aktiv": false,
     "empfaengerEmail": "",

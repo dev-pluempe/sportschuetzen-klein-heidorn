@@ -181,6 +181,12 @@ export function renderPage(page: PageDef, ctx: Ctx): string {
   const ogImage = absUrl(c, page.ogImage ?? '/bilder/og-bild.jpg');
   const jsonld = page.jsonld ? `<script type="application/ld+json">${JSON.stringify(page.jsonld).replace(/</g, '\\u003c')}</script>` : '';
   const body = page.render(ctx);
+  const vorschau = c.einstellungen.vorschau?.aktiv === true;
+  const noindex = page.noindex || vorschau;
+  const previewBar = vorschau
+    ? `<div class="preview-bar" role="note"><div class="container preview-bar__inner"><span class="preview-bar__badge">In Vorbereitung</span><span>${txt(c.einstellungen.vorschau?.text || 'Diese Website befindet sich noch in Vorbereitung.')}</span></div></div>
+<div class="preview-watermark" aria-hidden="true"></div>`
+    : '';
   return `<!doctype html>
 <html lang="de" class="no-js">
 <head>
@@ -188,7 +194,7 @@ export function renderPage(page: PageDef, ctx: Ctx): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${attr(fullTitle)}</title>
 <meta name="description" content="${attr(page.description)}">
-${page.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow">'}
+${noindex ? `<meta name="robots" content="noindex, ${vorschau ? 'nofollow' : 'follow'}">` : '<meta name="robots" content="index, follow">'}
 <link rel="canonical" href="${attr(canonical)}">
 <meta name="theme-color" content="#12321a">
 <meta property="og:type" content="${page.ogType ?? 'website'}">
@@ -212,7 +218,8 @@ ${page.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name=
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${jsonld}
 </head>
-<body class="${page.bodyClass ?? ''}">
+<body class="${[page.bodyClass, vorschau ? 'is-preview' : ''].filter(Boolean).join(' ')}">
+${previewBar}
 ${header(ctx, page.nav ?? page.path)}
 <main id="inhalt" tabindex="-1">
 ${body}

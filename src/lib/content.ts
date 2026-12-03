@@ -47,6 +47,8 @@ export interface Verein {
 }
 export interface Einstellungen {
   websiteUrl: string;
+  /** Vorschau-Modus: Wasserzeichen + Hinweisbalken, Suchmaschinen ausgesperrt */
+  vorschau?: { aktiv: boolean; text: string };
   kontaktformular: { aktiv: boolean; empfaengerEmail: string; absenderEmail: string; betreffPraefix: string };
   karte: { breitengrad: number | null; laengengrad: number | null; zoom: number; beschriftung: string };
   cms: { aktiv: boolean; githubRepo: string; branch: string };

@@ -105,7 +105,9 @@ return [
     const u = is404 ? (p: string) => base + p.replace(/^\//, '') : (p: string) => relLink(page.path, p);
     const ctx: Ctx = { c, path: page.path, u, now };
     const def: PageDef = page.path === '/' ? { ...page, jsonld: startJsonLd(ctx) } : page.path === '/termine/' ? { ...page, jsonld: termineJsonLd(c, now) } : page;
-    const html = typography(relativize(renderPage(def, ctx), page.path, u));
+    const rendered = renderPage(def, ctx);
+    // Die Fehlerseite erzeugt bereits vollständige Pfade (inkl. Unterordner) – nicht erneut umwandeln.
+    const html = typography(is404 ? rendered : relativize(rendered, page.path, u));
     const out = page.path.endsWith('/') ? join(dist, page.path, 'index.html') : join(dist, page.path);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, html);
@@ -127,7 +129,13 @@ ${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${absUrl(c, p.path)}</
 </urlset>
 `;
   writeFileSync(join(dist, 'sitemap.xml'), sitemap);
-  writeFileSync(join(dist, 'robots.txt'), `User-agent: *
+  const vorschau = c.einstellungen.vorschau?.aktiv === true;
+  writeFileSync(join(dist, 'robots.txt'), vorschau
+    ? `# Vorschau-Modus: Suchmaschinen bitte nicht aufnehmen
+User-agent: *
+Disallow: /
+`
+    : `User-agent: *
 Allow: /
 Disallow: ${base}admin/
 Disallow: ${base}api/
@@ -141,6 +149,7 @@ Sitemap: ${absUrl(c, '/sitemap.xml')}
   }, null, 2));
 
   if (isPlaceholder(c.einstellungen.websiteUrl)) warnings.push('websiteUrl ist noch ein Platzhalter (content/einstellungen.json) – Sitemap, Open-Graph-Links und Canonical-URLs verwenden ihn.');
+  if (vorschau) warnings.push('Vorschau-Modus ist aktiv (Wasserzeichen „In Vorbereitung“, Suchmaschinen ausgesperrt). Zum Start in content/einstellungen.json → vorschau.aktiv auf false setzen.');
   if (!formularAktiv({ c } as Ctx)) warnings.push('Kontaktformular ist nicht aktiv – Besucher sehen einen deutlichen Hinweis, dass keine Nachrichten übermittelt werden.');
 
   const count = writePlaceholderReport(c, warnings);

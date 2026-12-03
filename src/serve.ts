@@ -7,6 +7,7 @@
  */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { watch } from 'node:fs';
 import { join, extname, resolve, sep, posix } from 'node:path';
 import { build, ROOT } from './build.ts';
@@ -14,6 +15,14 @@ import { build, ROOT } from './build.ts';
 const PORT = Number(process.env.PORT ?? 4321);
 const DIST = join(ROOT, 'dist');
 const watchMode = !process.argv.includes('--no-watch');
+
+/** Unterordner der echten Website (z. B. GitHub Pages: /sportschuetzen-klein-heidorn/) – wird lokal ebenfalls bedient. */
+function basePath(): string {
+  try {
+    const url = JSON.parse(readFileSync(join(ROOT, 'content', 'einstellungen.json'), 'utf8')).websiteUrl.replace(/\[\[|\]\]/g, '');
+    return new URL(url).pathname.replace(/\/?$/, '/');
+  } catch { return '/'; }
+}
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -33,7 +42,10 @@ createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? '/', 'http://localhost');
     // URL-Pfade immer mit "/" auswerten – unabhängig vom Betriebssystem (Windows nutzt "\\")
-    const p = posix.normalize(decodeURIComponent(url.pathname));
+    const base = basePath();
+    let pathname = url.pathname;
+    if (base !== '/' && (pathname + '/').startsWith(base)) pathname = '/' + pathname.slice(base.length);
+    const p = posix.normalize(decodeURIComponent(pathname));
     let file = resolve(DIST, '.' + p);
     if (file !== DIST && !file.startsWith(DIST + sep)) { res.writeHead(403).end(); return; }
     try {

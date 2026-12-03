@@ -12,6 +12,13 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const errors: string[] = [];
+// Unterordner aus der Website-Adresse (z. B. GitHub Pages: /sportschuetzen-klein-heidorn/)
+let BASE = '/';
+try {
+  const url = JSON.parse(readFileSync(join(ROOT, 'content', 'einstellungen.json'), 'utf8')).websiteUrl.replace(/\[\[|\]\]/g, '');
+  BASE = new URL(url).pathname.replace(/\/?$/, '/');
+} catch { /* Platzhalter → Wurzelverzeichnis */ }
+const fromBase = (p: string) => join(DIST, p.startsWith(BASE) ? p.slice(BASE.length) : p);
 const warnings: string[] = [];
 
 function walk(dir: string): string[] {
@@ -64,7 +71,7 @@ for (const f of htmlFiles) {
     const clean = pathPart.split('?')[0];
     let target: string;
     if (clean === '') target = f;
-    else if (is404 && clean.startsWith('/')) target = join(DIST, clean);
+    else if (is404 && clean.startsWith('/')) target = fromBase(clean);
     else target = resolve(dirname(f), clean);
     if (existsSync(target) && statSync(target).isDirectory()) target = join(target, 'index.html');
     if (!existsSync(target)) { errors.push(`${rel}: Link-Ziel fehlt → ${url}`); continue; }
@@ -78,7 +85,7 @@ for (const f of htmlFiles) {
     for (const part of m[1].split(',')) {
       const u = part.trim().split(/\s+/)[0];
       const sp = u.split('?')[0];
-      if (!existsSync(is404 && sp.startsWith('/') ? join(DIST, sp) : resolve(dirname(f), sp))) errors.push(`${rel}: srcset-Datei fehlt → ${u}`);
+      if (!existsSync(is404 && sp.startsWith('/') ? fromBase(sp) : resolve(dirname(f), sp))) errors.push(`${rel}: srcset-Datei fehlt → ${u}`);
     }
   }
 }

@@ -284,6 +284,16 @@ Sobald die genaue Lage des Schießstands feststeht, die Koordinaten eintragen. S
 
 Die Karte wird aus Datenschutzgründen erst geladen, wenn Besucher auf „Karte laden“ klicken. Die Datenschutzerklärung passt sich automatisch an.
 
+### Vorschau-Modus („In Vorbereitung“)
+
+Solange die Website noch nicht fertig ist, kann sie mit einem Wasserzeichen „In Vorbereitung“ und einem Hinweisbalken versehen werden. Suchmaschinen werden in dieser Zeit ausgesperrt.
+
+```json
+"vorschau": { "aktiv": true, "text": "Diese Website befindet sich noch in Vorbereitung. Inhalte sind vorläufig und noch nicht vollständig." }
+```
+
+Zum offiziellen Start `"aktiv": false` setzen – Wasserzeichen und Balken verschwinden, Suchmaschinen dürfen die Seite wieder aufnehmen.
+
 ### Domain
 
 Tragen Sie die endgültige Internetadresse bei `"websiteUrl"` ein, z. B. `"https://www.sportschuetzen-klein-heidorn.de"` (ohne Schrägstrich am Ende). Sie wird für Sitemap, Suchmaschinen und Vorschaubilder in sozialen Netzwerken benötigt.

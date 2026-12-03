@@ -250,3 +250,38 @@ collections:
               - { name: bildunterschrift, label: Bildunterschrift, widget: string, required: false }
           - { name: schiesssport_angebote, label: 'Schießsport: Titelbild', widget: object, fields: *bild }
           - { name: mitglied_werden, label: 'Mitglied werden: Bild', widget: object, fields: *bild }
+
+      - name: einstellungen
+        label: Technische Einstellungen
+        file: content/einstellungen.json
+        fields:
+          - { name: websiteUrl, label: 'Website-Adresse (ohne / am Ende)', widget: string }
+          - name: vorschau
+            label: 'Vorschau-Modus („In Vorbereitung“)'
+            widget: object
+            fields:
+              - { name: aktiv, label: 'Wasserzeichen anzeigen und Suchmaschinen aussperren', widget: boolean }
+              - { name: text, label: Hinweistext, widget: string }
+          - name: kontaktformular
+            label: Kontaktformular
+            widget: object
+            fields:
+              - { name: aktiv, label: Aktiv, widget: boolean }
+              - { name: empfaengerEmail, label: 'Empfänger-E-Mail', widget: string, required: false }
+              - { name: absenderEmail, label: 'Absender-E-Mail (eigene Domain)', widget: string, required: false }
+              - { name: betreffPraefix, label: 'Betreff-Präfix', widget: string }
+          - name: karte
+            label: Karte
+            widget: object
+            fields:
+              - { name: breitengrad, label: Breitengrad, widget: number, value_type: float, required: false }
+              - { name: laengengrad, label: Längengrad, widget: number, value_type: float, required: false }
+              - { name: zoom, label: Zoom, widget: number, value_type: int }
+              - { name: beschriftung, label: Beschriftung, widget: string }
+          - name: cms
+            label: Redaktionssystem
+            widget: object
+            fields:
+              - { name: aktiv, label: Aktiv, widget: boolean }
+              - { name: githubRepo, label: 'GitHub-Repository (Benutzer/Name)', widget: string, required: false }
+              - { name: branch, label: Branch, widget: string }
