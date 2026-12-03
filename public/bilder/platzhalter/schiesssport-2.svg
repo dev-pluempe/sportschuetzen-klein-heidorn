@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Schießsport – Platzhalter – echtes Vereinsfoto folgt">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe9dc"/><stop offset="1" stop-color="#e0d3b8"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#g)"/><circle cx="936" cy="252.00000000000003" r="46" fill="none" stroke="#1a4424" stroke-opacity="0.08800000000000001" stroke-width="2"/><circle cx="936" cy="252.00000000000003" r="92" fill="none" stroke="#1a4424" stroke-opacity="0.07600000000000001" stroke-width="2"/><circle cx="936" cy="252.00000000000003" r="138" fill="none" stroke="#1a4424" stroke-opacity="0.064" stroke-width="2"/><circle cx="936" cy="252.00000000000003" r="184" fill="none" stroke="#1a4424" stroke-opacity="0.052000000000000005" stroke-width="2"/><circle cx="936" cy="252.00000000000003" r="230" fill="none" stroke="#1a4424" stroke-opacity="0.04000000000000001" stroke-width="2"/><circle cx="936" cy="252.00000000000003" r="276" fill="none" stroke="#1a4424" stroke-opacity="0.027999999999999997" stroke-width="2"/>
+<g transform="translate(540 355)" fill="none" stroke="#1a4424" stroke-opacity=".55" stroke-width="6" stroke-linejoin="round">
+<path d="M10 30h26l12-18h44l12 18h26v78H10z"/><circle cx="70" cy="68" r="24"/></g>
+<text x="50%" y="520" text-anchor="middle" font-family="Georgia, serif" font-size="55" fill="#163a20" fill-opacity=".85">Schießsport</text>
+<text x="50%" y="566.1538461538462" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" fill="#163a20" fill-opacity=".6">Platzhalter – echtes Vereinsfoto folgt</text>
+</svg>
